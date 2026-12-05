@@ -3,6 +3,7 @@ import type { Product } from "../types/product";
 export const products: Product[] = [
   {
     id: 1,
+    sku: "123",
     name: "Keripik Tempe Original",
     description: "Keripik tempe renyah tanpa pengawet, kemasan 250 gram.",
     price: 18000,
@@ -14,6 +15,7 @@ export const products: Product[] = [
   },
   {
     id: 5,
+    sku: "123",
     name: "Kerudung Segi Empat Motif",
     description: "Kerudung voal segi empat, motif bunga.",
     price: 65000,
@@ -25,6 +27,7 @@ export const products: Product[] = [
   },
   {
     id: 3,
+    sku: "123",
     name: "Brownies Kukus Cokelat",
     description: "Brownies kukus lembut, satu loyang isi 8 potong.",
     price: 35000,
