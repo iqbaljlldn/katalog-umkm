@@ -50,3 +50,121 @@
   color: #e53e3e;
   font-weight: 600;
 }
+
+/* === Daftar & Kartu Merchant === */
+.merchant-list {
+  margin-top: 32px;
+}
+
+.merchant-list-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.merchant-list-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #1a202c;
+}
+
+.merchant-list-count {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.merchant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.merchant-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.merchant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.merchant-closed {
+  opacity: 0.65;
+  background: #f8fafc;
+}
+
+.merchant-card-header h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #1a202c;
+}
+
+.merchant-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.merchant-meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.merchant-min-order {
+  margin: 6px 0;
+  font-size: 0.875rem;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.merchant-promo {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fffaf0;
+  border: 1px solid #fbd38d;
+  color: #9c4221;
+  font-size: 0.825rem;
+  font-weight: 500;
+}
+
+/* === Status Badge === */
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge-success {
+  background: #def7ec;
+  color: #03543f;
+}
+
+.status-badge-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge-danger {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.status-badge-neutral {
+  background: #edf2f7;
+  color: #4a5568;
+}
