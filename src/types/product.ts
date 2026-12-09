@@ -1,6 +1,7 @@
 export type ProductStatus = "active" | "draft";
 
 export interface Product {
+  sku: string;
   id: number;
   name: string;
   description: string;
