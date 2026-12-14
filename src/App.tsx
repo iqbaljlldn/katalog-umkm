@@ -1,8 +1,7 @@
 import MerchantList from "./components/MerchantList";
 import ProductCounter from "./components/ProductCounter";
-import ProductList from "./components/ProductList";
 import { MERCHANTS } from "./data/merchant";
-import { products } from "./data/products";
+import ProductsPage from "./pages/ProductsPage";
 
 function App() {
   return (
@@ -11,10 +10,10 @@ function App() {
     >
       <header>
         <h1>Mini Katalog UMKM</h1>
-        <p>Menampilkan {products.length} produk pilihan lokal</p>
+        <p>Menampilkan produk pilihan lokal</p>
       </header>
 
-      <ProductList products={products} />
+      <ProductsPage />
 
       <MerchantList merchants={MERCHANTS} />
 
