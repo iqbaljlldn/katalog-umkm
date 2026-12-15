@@ -60,14 +60,10 @@ export default function ProductsPage() {
   return (
     <section>
       <ProductForm onSubmit={handleCreateProduct} />
-      <hr
-        style={{
-          margin: "24px 0",
-          border: "none",
-          borderTop: "1px solid #e2e8f0",
-        }}
-      />
-      <p>Menampilkan {products.length} produk dari server</p>
+      <hr className="section-divider" />
+      <p className="products-summary">
+        Menampilkan {products.length} produk dari server
+      </p>
       <ProductList products={products} />
     </section>
   );

@@ -74,105 +74,98 @@ export default function ProductForm({ onSubmit }: ProductFormProps) {
   }
 
   return (
-    <form
-      className="product-form"
-      onSubmit={handleSubmit}
-      style={{ marginBottom: "32px" }}
-    >
+    <form className="product-form" onSubmit={handleSubmit}>
       <h2>Tambah Produk Baru</h2>
 
-      <div>
-        <label>
-          Name Produk:
-          <input
-            type="text"
-            name="name"
-            value={values.name}
-            onChange={handleChange}
-            required
-          />
-        </label>
-      </div>
+      <label className="form-field">
+        Nama Produk
+        <input
+          type="text"
+          name="name"
+          value={values.name}
+          onChange={handleChange}
+          placeholder="Contoh: Kopi Arabika Gayo"
+          required
+        />
+      </label>
 
-      <div>
-        <label>
-          <textarea
-            name="description"
-            value={values.description}
-            onChange={handleChange}
-          />
-        </label>
-      </div>
+      <label className="form-field">
+        Deskripsi
+        <textarea
+          name="description"
+          value={values.description}
+          onChange={handleChange}
+          placeholder="Tuliskan deskripsi singkat produk..."
+        />
+      </label>
 
-      <div style={{ display: "flex", gap: "16px" }}>
-        <label style={{ flex: 1 }}>
-          SKU:
-          <input
-            name="sku"
-            value={values.sku}
-            onChange={handleChange}
-            required
-          />
-        </label>
-      </div>
+      <label className="form-field">
+        SKU
+        <input
+          name="sku"
+          value={values.sku}
+          onChange={handleChange}
+          placeholder="Contoh: KOP-001"
+          required
+        />
+      </label>
 
-      <div style={{ display: "flex", gap: "16px" }}>
-        <label style={{ flex: 1 }}>
-          Harga (Rp):
+      <div className="form-row">
+        <label className="form-field">
+          Harga (Rp)
           <input
             name="price"
             type="number"
             min="0"
             value={values.price}
             onChange={handleChange}
+            placeholder="50000"
             required
           />
         </label>
 
-        <label style={{ flex: 1 }}>
-          Stok:
+        <label className="form-field">
+          Stok
           <input
             name="stock"
             type="number"
             min="0"
             value={values.stock}
             onChange={handleChange}
+            placeholder="10"
             required
           />
         </label>
       </div>
 
-      <div style={{ display: "flex", gap: "16px" }}>
-        <label style={{ flex: 1 }}>
-          Status Publikasi:
+      <div className="form-row">
+        <label className="form-field">
+          Status Publikasi
           <select name="status" value={values.status} onChange={handleChange}>
             <option value="active">Aktif (Tersedia)</option>
             <option value="draft">Draft (Disimpan Sementara)</option>
           </select>
         </label>
 
-        <label style={{ flex: 1 }}>
-          Nama UMKM:
+        <label className="form-field">
+          Nama UMKM
           <input
             name="merchant_name"
             value={values.merchant_name}
             onChange={handleChange}
+            placeholder="Contoh: Kedai Kopi Nusantara"
             required
           />
         </label>
       </div>
 
       {errorMessage !== null && (
-        <p role="alert" style={{ color: "red" }}>
+        <p role="alert" className="form-error">
           {errorMessage}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        style={{ marginTop: "12px" }}
-      >
+      <button type="submit" disabled={isSubmitting} className="btn-primary">
         {isSubmitting ? "Menyimpan ke Server..." : "Simpan Produk"}
       </button>
     </form>
