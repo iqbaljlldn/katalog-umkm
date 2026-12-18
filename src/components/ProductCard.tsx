@@ -10,27 +10,23 @@ function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="product-card">
-      <h3>{product.name}</h3>
+      <div className="product-card-header">
+        <h3>{product.name}</h3>
+        {product.status === "draft" && <span className="badge">Draft</span>}
+      </div>
 
-      {product.status === "draft" && <span className="badge">Draft</span>}
+      <p className="product-description">{product.description}</p>
 
-      <p>{product.description}</p>
-
-      <p>
-        <strong>{formatRupiah(product.price)}</strong>
-      </p>
+      <p className="product-price">{formatRupiah(product.price)}</p>
 
       <p className={isOutOfStock ? "stock-warning" : ""}>
         {isOutOfStock ? "Stok habis" : `Stok: ${product.stock}`}
       </p>
 
-      <p>
-        <small>UMKM: {product.merchant_name}</small>
-      </p>
-
-      <p className="product-sku">
-        <small>SKU: {product.sku}</small>
-      </p>
+      <footer className="product-footer">
+        <span>UMKM: {product.merchant_name}</span>
+        <span className="product-sku">{product.sku}</span>
+      </footer>
     </article>
   );
 }
