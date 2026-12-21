@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { CreateProductInput, Product } from "../types/product";
-import { getProducts, createProduct } from "../api/product";
+import { getProducts, createProduct, deleteProduct } from "../api/product";
 import ProductList from "../components/ProductList";
 import ProductForm from "../components/ProductForm";
 
@@ -47,6 +47,15 @@ export default function ProductsPage() {
     setProducts((currentProduct) => [...currentProduct, newProduct]);
   }
 
+  async function handleDeleteProduct(id: number) {
+    try {
+      await deleteProduct(id);
+      setProducts((current) => current.filter((p) => p.id !== id));
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Gagal menghapus produk");
+    }
+  }
+
   if (isLoading)
     return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
@@ -64,7 +73,7 @@ export default function ProductsPage() {
       <p className="products-summary">
         Menampilkan {products.length} produk dari server
       </p>
-      <ProductList products={products} />
+      <ProductList products={products} onDelete={handleDeleteProduct} />
     </section>
   );
 }

@@ -3,10 +3,21 @@ import { formatRupiah } from "../utils/format";
 
 interface ProductCardProps {
   product: Product;
+  onDelete: (id: number) => Promise<void>;
 }
 
-function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, onDelete }: ProductCardProps) {
   const isOutOfStock = product.stock === 0;
+
+  async function handleDeleteClick() {
+    const isConfirmed = window.confirm(
+      `Apakah Anda yakin ingin menghapus "${product.name}"?`,
+    );
+
+    if (isConfirmed) {
+      await onDelete(product.id);
+    }
+  }
 
   return (
     <article className="product-card">
@@ -27,8 +38,10 @@ function ProductCard({ product }: ProductCardProps) {
         <span>UMKM: {product.merchant_name}</span>
         <span className="product-sku">{product.sku}</span>
       </footer>
+
+      <button type="button" onClick={handleDeleteClick}>
+        Hapus
+      </button>
     </article>
   );
 }
-
-export default ProductCard;
