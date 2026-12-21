@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import type { Merchant } from "../types/merchant";
-import { getMerchants } from "../api/merchants";
+import type { CreateMerchantInput, Merchant } from "../types/merchant";
+import { createMerchant, deleteMerchant, getMerchants } from "../api/merchants";
 import MerchantList from "../components/MerchantList";
+import MerchantForm from "../components/MerchantForm";
 
 export default function MerchantsPage() {
   const [merchants, setMerchants] = useState<Merchant[]>([]);
@@ -47,6 +48,20 @@ export default function MerchantsPage() {
     }
   }
 
+  async function handleCreateMerchant(data: CreateMerchantInput) {
+    const newMerchant = await createMerchant(data);
+
+    setMerchants((c) => [...c, newMerchant]);
+  }
+
+  async function handleDeleteMerchant(id: number) {
+    try {
+      await deleteMerchant(id);
+
+      setMerchants((c) => c.filter((i) => i.id !== id));
+    } catch (error) {}
+  }
+
   if (isLoading) return <p className="loading-state">Sedang memuat data...</p>;
   if (errorMessage !== null) {
     return (
@@ -59,6 +74,7 @@ export default function MerchantsPage() {
   return (
     <main>
       <h1>Daftar Merchant</h1>
+      <MerchantForm onSubmit={handleCreateMerchant} />
       <div>
         <button type="button" onClick={() => setStatusFilter("semua")}>
           Semua
@@ -66,7 +82,10 @@ export default function MerchantsPage() {
         <button onClick={() => setStatusFilter("buka")}>Buka</button>
         <button onClick={() => setStatusFilter("tutup")}>Tutup</button>
       </div>
-      <MerchantList merchants={filterMerchants()} />
+      <MerchantList
+        merchants={filterMerchants()}
+        onDelete={handleDeleteMerchant}
+      />
     </main>
   );
 }

@@ -3,9 +3,13 @@ import MerchantCard from "./MerchantCard";
 
 interface MerchantListProps {
   merchants: Merchant[];
+  onDelete: (id: number) => Promise<void>;
 }
 
-export default function MerchantList({ merchants }: MerchantListProps) {
+export default function MerchantList({
+  merchants,
+  onDelete,
+}: MerchantListProps) {
   if (merchants.length === 0) {
     return <p className="empty-message">Belum ada data merchant</p>;
   }
@@ -28,7 +32,11 @@ export default function MerchantList({ merchants }: MerchantListProps) {
 
       <div className="merchant-grid">
         {merchants.map((merchant) => (
-          <MerchantCard key={merchant.id} merchant={merchant} />
+          <MerchantCard
+            key={merchant.id}
+            merchant={merchant}
+            onDelete={onDelete}
+          />
         ))}
       </div>
     </section>

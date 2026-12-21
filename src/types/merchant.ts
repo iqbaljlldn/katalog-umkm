@@ -10,3 +10,7 @@ export interface Merchant {
   min_order: number;
   promo_text?: string;
 }
+
+export type CreateMerchantInput = Omit<Merchant, "id">;
+
+export type UpdateMerchantInput = Partial<CreateMerchantInput>;
