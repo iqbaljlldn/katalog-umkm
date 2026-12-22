@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
-import type { CreateProductInput, Product } from "../types/product";
-import { getProducts, createProduct, deleteProduct } from "../api/product";
+import type {
+  CreateProductInput,
+  Product,
+  UpdateProductInput,
+} from "../types/product";
+import {
+  getProducts,
+  createProduct,
+  deleteProduct,
+  updateProduct,
+} from "../api/product";
 import ProductList from "../components/ProductList";
 import ProductForm from "../components/ProductForm";
 
@@ -56,6 +65,12 @@ export default function ProductsPage() {
     }
   }
 
+  async function handleSaveProduct(id: number, input: UpdateProductInput) {
+    const updatedProduct = await updateProduct(id, input);
+
+    setProducts((c) => c.map((p) => (p.id === id ? updatedProduct : p)));
+  }
+
   if (isLoading)
     return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
@@ -73,7 +88,11 @@ export default function ProductsPage() {
       <p className="products-summary">
         Menampilkan {products.length} produk dari server
       </p>
-      <ProductList products={products} onDelete={handleDeleteProduct} />
+      <ProductList
+        products={products}
+        onDelete={handleDeleteProduct}
+        onSave={handleSaveProduct}
+      />
     </section>
   );
 }
