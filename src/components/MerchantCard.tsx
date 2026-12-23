@@ -13,10 +13,23 @@ const TIER_BADGE: Record<
 
 interface MerchantCardProps {
   merchant: Merchant;
+  onDelete: (id: number) => Promise<void>;
 }
 
-export default function MerchantCard({ merchant }: MerchantCardProps) {
+export default function MerchantCard({
+  merchant,
+  onDelete,
+}: MerchantCardProps) {
   const tierBadge = TIER_BADGE[merchant.tier];
+
+  async function handleDeleteClick() {
+    const isConfirmed = window.confirm(
+      `Apakah anda yakin ingin menghapus "${merchant.name}"?`,
+    );
+    if (isConfirmed) {
+      await onDelete(merchant.id);
+    }
+  }
 
   return (
     <article
@@ -45,6 +58,10 @@ export default function MerchantCard({ merchant }: MerchantCardProps) {
       {merchant.promo_text && (
         <p className="merchant-promo">🔥 {merchant.promo_text}</p>
       )}
+
+      <button type="button" onClick={handleDeleteClick}>
+        Hapus
+      </button>
     </article>
   );
 }
