@@ -1,6 +1,7 @@
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import MerchantsPage from "./pages/MerchantsPage";
 import ProductsPage from "./pages/ProductsPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
 
 function AboutPage() {
   return (
@@ -29,8 +30,17 @@ function App() {
 
       <Routes>
         <Route path="/" element={<ProductsPage />} />
+        <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="/merchants" element={<MerchantsPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route
+          path="*"
+          element={
+            <p>
+              Halaman tidak ditemukan. <Link to="/">Kembali ke Katalog</Link>
+            </p>
+          }
+        />
       </Routes>
     </main>
   );
