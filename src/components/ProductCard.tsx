@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Product, UpdateProductInput } from "../types/product";
 import { formatRupiah } from "../utils/format";
 import ProductEditForm from "./ProductEditForm";
+import { Link } from "react-router-dom";
 
 interface ProductCardProps {
   product: Product;
@@ -46,7 +47,14 @@ export default function ProductCard({
   return (
     <article className="product-card">
       <div className="product-card-header">
-        <h3>{product.name}</h3>
+        <h3>
+          <Link
+            to={`/products/${product.id}`}
+            style={{ textDecoration: "none", color: "#2b6cb0" }}
+          >
+            {product.name}
+          </Link>
+        </h3>
         {product.status === "draft" && <span className="badge">Draft</span>}
       </div>
 
